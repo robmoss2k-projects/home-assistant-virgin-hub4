@@ -134,7 +134,8 @@ provisioning configurations and modem mode are not supported claims for this rel
 Use Python 3.14 in a virtual environment:
 
 ```powershell
-python -m pip install -r requirements-dev.txt
+ha_minimum=$(python -c 'import json; from pathlib import Path; print(json.loads(Path("hacs.json").read_text(encoding="utf-8"))["homeassistant"])')
+python -m pip install -r requirements-dev.txt "homeassistant==$ha_minimum"
 python -m pytest -q
 python -m ruff check custom_components tests tools
 ```

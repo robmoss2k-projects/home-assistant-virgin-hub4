@@ -1,10 +1,10 @@
 """Release layout and published metadata checks; no Hub interactions."""
 
+from importlib.metadata import version
 from importlib.resources import files
 import json
 from os import environ
 from pathlib import Path
-import re
 from struct import unpack
 
 import pytest
@@ -58,10 +58,7 @@ def test_marketplace_minimum_matches_tested_core_and_tag_matches_package():
     """Validate the supported baseline; a release tag must name this exact version."""
     store = json.loads((ROOT / "hacs.json").read_text(encoding="utf-8"))
     manifest = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
-    requirements = (ROOT / "requirements-dev.txt").read_text(encoding="utf-8").splitlines()
-    assert [line for line in requirements if re.match(r"^homeassistant\b", line)] == [
-        f"homeassistant=={store['homeassistant']}"
-    ]
+    assert version("homeassistant") == store["homeassistant"]
     if environ.get("GITHUB_REF_TYPE") == "tag":
         assert environ["GITHUB_REF_NAME"] == manifest["version"], (
             "The release tag must exactly match the Home Assistant manifest version"
