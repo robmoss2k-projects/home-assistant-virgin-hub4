@@ -15,7 +15,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - run: python -m pip install -r requirements-dev.txt
+      - name: Install dependencies against the declared Home Assistant minimum
+        run: |
+          ha_minimum=$(python -c 'import json; from pathlib import Path; print(json.loads(Path("hacs.json").read_text(encoding="utf-8"))["homeassistant"])')
+          python -m pip install -r requirements-dev.txt "homeassistant==$ha_minimum"
       - run: python -m ruff check custom_components tests tools
       - run: python -m ruff format --check custom_components tests tools
       - run: python -m pytest -q
