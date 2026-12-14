@@ -84,7 +84,7 @@ repos:
           - flake8-pyi==26.5.0
           - flake8-quotes==3.4.0
           - flake8-raise==0.0.5
-          - flake8-secure-coding-standard==1.5.2
+          - flake8-secure-coding-standard==1.5.3
           - flake8-self==0.2.2
           - flake8-sfs==1.0.1
           - flake8-simplify==0.31.1
