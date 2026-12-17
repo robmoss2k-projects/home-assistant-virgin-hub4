@@ -57,7 +57,7 @@ repos:
           - flake8-assertive==2.3.0
           - flake8-async==26.8.1
           - flake8-bandit==4.1.1
-          - flake8-bugbear==26.12.14
+          - flake8-bugbear==26.12.17
           - flake8-builtins==3.2.0
           - flake8-classmethod-staticmethod==2.1
           - flake8-commas==4.0.0
@@ -157,7 +157,7 @@ repos:
       - id: python-no-log-warn
       - id: rst-backticks
   - repo: https://github.com/charliermarsh/ruff-pre-commit
-    rev: v0.17.7
+    rev: v0.17.8
     hooks:
       - id: ruff
   - repo: https://github.com/shellcheck-py/shellcheck-py
